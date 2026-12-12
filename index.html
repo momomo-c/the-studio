@@ -1,0 +1,52 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THE STUDIO | 촬영 스튜디오</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1920px;color:#202831;font:16px/1.6 Arial,"Malgun Gothic",sans-serif;word-break:keep-all}button,a{font:inherit;color:inherit;text-decoration:none;border:none;background:none;padding:0;cursor:pointer}header,nav,footer{display:flex;align-items:center;justify-content:space-between}header{height:clamp(80px,7vw,106px);padding:0 3%;position:relative}header>a{font-size:clamp(25px,2.5vw,36px);color:#41454b}b,nav>*:hover,.info>*:hover strong{color:#801d36}nav{gap:4.4vw;font-size:clamp(15px,1.35vw,20px);font-weight:600}#toggle{display:none}
+#hero{position:relative;aspect-ratio:2.55;touch-action:pan-y;background:#333}img{display:block;width:100%;object-fit:cover}#hero img{height:100%;position:absolute}#hero button{color:white;filter:drop-shadow(0 1px 3px #0005)}.arrow{position:absolute;top:50%;transform:translateY(-50%);width:clamp(36px,4vw,52px);aspect-ratio:1;border:4px solid #fffd;border-radius:50%;font:bold 26px/1 Arial;opacity:.9}#prev{left:2%}#next{right:2%}#dots{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex}#dots button{padding:7px}#dots button:after{content:'';display:block;width:12px;height:12px;background:#fffb;border-radius:50%}#dots [aria-current=true]:after{background:#811e38;outline:3px solid white}
+.info,#gallery{display:grid;margin:5% 3%;gap:clamp(18px,1.7vw,30px)}.info{grid-template-columns:1fr 1fr;gap:4%}.info>*{display:flex;text-align:left;gap:4%;padding:0 1%;color:#73777e;font-size:clamp(16px,1.23vw,19px)}svg{flex:none;width:12%;height:fit-content;stroke:#535753;fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}strong{display:block;color:#1e252d;font-size:1.22em;margin-bottom:.42em}#gallery{grid-template-columns:repeat(4,1fr)}#gallery button{text-align:left;background:#eee;color:#70757a;overflow:hidden}#gallery img{aspect-ratio:1.5;transition:.3s}#gallery button:hover img{filter:brightness(.88)}#gallery span{display:block;padding:20px}footer{background:#2b3037;color:white;padding:3%;gap:20px;flex-wrap:wrap}footer nav{font-size:14px;gap:18px}dialog{width:min(92%,620px);border:0;padding:28px;color:inherit}dialog::backdrop{background:#000a}dialog button{float:right;font-size:28px}h2{margin:0 0 18px}input{max-width:100%}
+@media(max-width:1199px){#gallery{grid-template-columns:1fr 1fr}.info svg{width:16%}.info>*{gap:6%}header nav{gap:3vw}}
+@media(max-width:740px){header{height:72px;padding:0 5%}#toggle{display:block;font-size:24px;width:42px}header nav{display:none;position:absolute;top:100%;left:0;width:100%;background:white;z-index:2;padding:16px 5% 24px;align-items:start;gap:16px;flex-direction:column}header nav.open{display:flex}#hero{aspect-ratio:1.6}.arrow{border-width:3px;font-size:21px}#prev{left:3%}#next{right:3%}.info,#gallery{grid-template-columns:1fr;margin:10% 5%;gap:28px}.info>*{font-size:clamp(15px,3.9vw,19px);padding:0}.info svg{width:16%}footer{padding:7% 5%;font-size:14px}}
+</style>
+<header><a href="#"><b>THE</b> STUDIO</a><button id="toggle" aria-label="메뉴" aria-expanded="false">☰</button><nav id="nav"><button data-page="0">스튜디오 소개</button><button data-page="1">스튜디오 예약</button><button data-page="2">블로그</button><a href="#gallery">포토 갤러리</a><button data-page="3">오시는 길</button></nav></header>
+<main><section id="hero" aria-label="스튜디오 사진"><img id="photo" alt=""><button class="arrow" id="prev" aria-label="이전 사진">&lt;</button><button class="arrow" id="next" aria-label="다음 사진">&gt;</button><div id="dots"></div></section>
+<section class="info">
+<button data-page="1"><svg viewBox="0 0 76 80"><path d="M12 27V8H64V27M4 27H17V42H59V27H72V58H4ZM11 58V72M65 58V72"/></svg><span><strong>예약 안내</strong>스튜디오 대여는 사전에 인터넷 예약을 하셔야 합니다. 예약은 1일 이전까지 가능합니다.</span></button>
+<a href="#gallery"><svg viewBox="0 0 76 80"><path d="M30 6H46M38 6V61Q31 84 18 57M38 61Q45 84 58 57M4 37H32C31 63 5 63 4 37ZM44 37H72C71 63 45 63 44 37Z"/></svg><span><strong>포토 갤러리</strong>취업 사진, 가족 사진, 프로필 사진, 우정 사진 등 개인 또는 단체가 이용할 수 있습니다.</span></a>
+</section><section id="gallery" aria-label="포토 갤러리"></section></main>
+<footer><a href="#">THE STUDIO ↑</a><nav><button data-page="0">회사소개</button><button data-page="1">예약 안내</button><button data-page="3">오시는 길</button></nav><small>© THE STUDIO</small></footer>
+<dialog id="modal"><button aria-label="닫기" onclick="modal.close()">×</button><h2 id="heading"></h2><div id="content"></div></dialog>
+<script>
+const pictures=['0.jpg','1.jpg','2.png','3.jpg','4.jpg','5.jpg','6.jpg']
+const names=['촬영 조명','블루 스테이지','레드 소파','베이지 스튜디오','여름 소품','화이트 스튜디오','나선형 계단']
+let current=matchMedia('(max-width:740px)').matches?0:2,x
+function slide(i){
+ current=(i+3)%3
+ photo.src=pictures[current];photo.alt=names[current]
+ Array.from(dots.children).forEach((el,j)=>el.setAttribute('aria-current',j===current))
+}
+for(let i=0;i<3;i++){
+ const el=document.createElement('button');el.ariaLabel=names[i];el.onclick=()=>slide(i);dots.append(el)
+}
+slide(current)
+prev.onclick=()=>slide(current-1);next.onclick=()=>slide(current+1)
+hero.ontouchstart=e=>x=e.touches[0].clientX
+hero.ontouchend=e=>{let d=x-e.changedTouches[0].clientX;if(Math.abs(d)>42)slide(current+Math.sign(d))}
+function menu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',open);toggle.textContent=open?'×':'☰'}
+toggle.onclick=()=>menu(!nav.classList.contains('open'));nav.onclick=()=>menu(false)
+document.onkeydown=e=>{if(e.key==='Escape')menu(false);if(!modal.open && e.key==='ArrowRight')next.click();if(!modal.open && e.key==='ArrowLeft')prev.click()}
+function show(title,html){heading.textContent=title;content.innerHTML=html;modal.showModal()}
+function cards(){
+ gallery.replaceChildren()
+ for(let i=3;i<7;i++){
+ const el=document.createElement('button')
+ el.innerHTML='<img src="'+pictures[i]+'" alt="'+names[i]+'"><span><strong>촬영 스튜디오</strong>카메라, 조명 등 촬영 장비 완비</span>'
+ el.onclick=()=>show(names[i],el.firstChild.outerHTML);gallery.append(el)
+ }
+}
+cards()
+const pages=[
+ ['스튜디오 소개','더스튜디오는 개인과 단체가 이용할 수 있는 촬영 공간입니다. 카메라와 조명을 갖추고 있어 프로필부터 가족사진까지 촬영할 수 있습니다.'],
+ ['예약 안내','이용일 하루 전까지 인터넷으로 예약해 주세요. 현재 온라인 예약 접수는 준비 중입니다.'],
+ ['블로그','<strong>프로필 촬영 전 준비할 세 가지</strong>사진을 어디에 사용할지 정하고, 배경과 구분되는 옷을 골라 보세요. 원하는 표정과 구도가 담긴 참고 사진을 준비하면 촬영 방향을 정하기 쉽습니다.'],
+ ['오시는 길','스튜디오 주소와 교통편은 등록 예정입니다.']]
+document.querySelectorAll('[data-page]').forEach(el=>el.onclick=()=>show(...pages[el.dataset.page]))
+</script></html>
